@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Create Organization{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">Create New Organization</h1>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Organization Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Organization</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

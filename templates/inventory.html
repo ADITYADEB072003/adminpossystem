@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Global Inventory{% endblock %}
+{% block content %}
+<h1>Global Inventory View</h1>
+<div class="card">
+    <div class="card-body">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Price</th><th>Quantity</th></tr></thead>
+            <tbody>
+            {% for item in items %}
+                <tr><td>{{ item.name }}</td><td>₹{{ "%.2f"|format(item.price) }}</td><td>{{ item.quantity }}</td></tr>
+            {% else %}
+                <tr><td colspan="3" class="text-center">No inventory items found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
